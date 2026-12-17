@@ -1,45 +1,46 @@
-## Instagram public api module
+# instagram-fetch
 
-Easy to use module to fetch data from instagram. NOTE! this returns a promise so you need to handle it.
+A small Node.js module that fetches public data for an Instagram profile or post.
 
-Import the module: `const instagramFetch = require('instagram-fetch')`
+- For Node.js scripts that need basic profile or post data without the official API.
+- It loads the public Instagram page and reads the data embedded in it.
+- It also works out a few extra numbers, like average likes and engagement rate.
 
-## Install module
+Status: old, not maintained. Written in 2019 and not published on npm. Instagram has changed its pages since then, so it likely no longer works.
 
-`yarn add instagram-fetch`
+## Quick start
 
-`npm install instagram-fetch --save`
+Install from GitHub:
 
-## Get post data
-
-#### Promise
-
-```
-instagramFetch.getPost('somePostCode') // example Bq0gUSGgFv7
-    .then(data => console.log(data))
-    .catch(err => console.log(err))
+```bash
+npm install github:alialfredji/instagram-fetch
 ```
 
-#### Async/Await
+Then load it. The functions are exported from `src`:
 
-```
-const data = await instagramFetch.getPost('somePostCode') // example 'Bq0gUSGgFv7'
-console.log(data)
-```
-
-## Get profile data
-
-#### Promise
-
-```
-instagramFetch.getProfile('someProfileUsername') // example 'instagram'
-    .then(data => console.log(data))
-    .catch(err => console.log(err))
+```js
+const instagramFetch = require('instagram-fetch/src')
 ```
 
-#### Async/Await
+## Usage
 
+Both functions return a promise.
+
+Get a profile by username:
+
+```js
+const profile = await instagramFetch.getProfile('instagram')
+console.log(profile)
 ```
-const data = await instagramFetch.getProfile('someProfileUsername') // example 'instagram'
-console.log(data)
+
+Get a post by its code (the part after `/p/` in the post URL):
+
+```js
+const post = await instagramFetch.getPost('Bq0gUSGgFv7')
+console.log(post)
 ```
+
+## Docs
+
+- [Profile data model](pages/profile-data-model.md): every field `getProfile` returns.
+- [Post data model](pages/post-data-model.md): every field `getPost` returns.
